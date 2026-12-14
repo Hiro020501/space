@@ -40,6 +40,7 @@ export function ExploreCard({ title, description, image, delay = 0, href }: Expl
               src={image || "/placeholder.svg"}
               alt={title}
               fill
+              sizes="(max-width: 768px) 100vw, 320px"
               className="object-cover transition-transform duration-500 group-hover:scale-110"
             />
             <motion.div

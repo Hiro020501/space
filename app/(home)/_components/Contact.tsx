@@ -7,7 +7,7 @@ import { Send } from "lucide-react";
 export function SimplifiedContact() {
   const myEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   const emailSubject = "Inquiry from Space Visitor";
-  const emailBody = "Hello Yuno,\n\nI'm ...\n\n";
+  const emailBody = "Hello Hiro,\n\nI'm ...\n\n";
 
   const handleEmailButtonClick = () => {
     // Create mailto link with subject and body if provided

@@ -1,61 +1,104 @@
 import type React from "react";
 import { cn } from "@/utils";
 
-// Định nghĩa kiểu cho props của component
 interface ProgressRingArcProps {
-  progress?: number; // Giá trị từ 0 (0%) đến 1 (100%), mặc định là 0
-  size?: number; // Kích thước của SVG (width và height), mặc định là 98
-  strokeWidth?: number; // Độ dày của vòng tròn, mặc định là 8
-  className?: string; // Class CSS tùy chỉnh cho thẻ svg
+  recognition?: number;
+  speaking?: number;
+  listening?: number;
+  size?: number;
+  strokeWidth?: number;
+  className?: string;
 }
 
+const clamp = (value: number) => Math.max(0, Math.min(1, value));
+
 const ProgressRingArc: React.FC<ProgressRingArcProps> = ({
-  progress = 0,
+  recognition = 0,
+  speaking = 0,
+  listening = 0,
   size = 98,
   strokeWidth = 8,
   className,
 }) => {
-  // Đảm bảo progress nằm trong khoảng [0, 1]
-  const currentProgress = Math.max(0, Math.min(1, progress));
-
   const radius = 50 - strokeWidth / 2;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - currentProgress);
+
+  // Each skill gets 1/3 of the circle
+  const segmentAngle = 120;
+  const gapAngle = 8;
+  const arcAngle = segmentAngle - gapAngle;
+
+  const arcLength = (circumference * arcAngle) / 360;
+  const segmentLength = circumference / 3;
+
+  const skills = [
+    {
+      name: "Recognition",
+      progress: clamp(recognition),
+      color: "#3B82F6",
+    },
+    {
+      name: "Speaking",
+      progress: clamp(speaking),
+      color: "#10B981",
+    },
+    {
+      name: "Listening",
+      progress: clamp(listening),
+      color: "#F59E0B",
+    },
+  ];
+
+  const overall = skills.reduce((sum, skill) => sum + skill.progress, 0) / skills.length;
 
   return (
     <svg
       viewBox="0 0 100 100"
       width={size}
       height={size}
+      role="img"
+      aria-label={`Lesson progress ${Math.round(overall * 100)}%`}
       className={cn("progress-ring", className)}
     >
-      <g transform="translate(50, 50) rotate(-90)">
-        {/* Vòng tròn nền (track) */}
-        <circle
-          cx="0"
-          cy="0"
-          r={radius}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={strokeWidth}
-          className="text-gray-300 dark:text-gray-600"
-        />
-        {/* Vòng tròn tiến độ */}
-        {currentProgress > 0 && (
-          <circle
-            cx="0"
-            cy="0"
-            r={radius}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
-            strokeDasharray={circumference}
-            strokeDashoffset={offset}
-            strokeLinecap="round"
-            className="text-gray-800 transition-all duration-500 dark:text-gray-200"
-          />
-        )}
-      </g>
+      {skills.map((skill, index) => {
+        const rotation = -90 + index * segmentAngle;
+        const filledLength = arcLength * skill.progress;
+
+        return (
+          <g key={skill.name} transform={`rotate(${rotation} 50 50)`}>
+            {/* Background segment */}
+            <circle
+              cx="50"
+              cy="50"
+              r={radius}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={strokeWidth}
+              strokeDasharray={`${arcLength} ${circumference - arcLength}`}
+              className="text-gray-200 dark:text-gray-700"
+            />
+
+            {/* Filled progress */}
+            {skill.progress > 0 && (
+              <circle
+                cx="50"
+                cy="50"
+                r={radius}
+                fill="none"
+                stroke={skill.color}
+                strokeWidth={strokeWidth}
+                strokeDasharray={`${filledLength} ${circumference - filledLength}`}
+                className="transition-all duration-500"
+              />
+            )}
+          </g>
+        );
+      })}
+
+      {/* Overall progress */}
+      <text x="50" y="54" textAnchor="middle" fill="currentColor" fontSize="16" fontWeight="600">
+        {Math.round(overall * 100)}%
+      </text>
     </svg>
   );
 };

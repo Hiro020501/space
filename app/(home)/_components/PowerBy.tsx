@@ -496,8 +496,9 @@ export default function PowerBy() {
           <Image
             src="/assets/images/supabase-logo-icon.png"
             alt="supabase-logo-icon"
-            width={40}
-            height={40}
+            width={436}
+            height={449}
+            style={{ width: 40, height: "auto" }}
           />
           <div className="flex flex-col gap-2">
             <Link

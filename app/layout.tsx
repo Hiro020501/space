@@ -12,7 +12,7 @@ import { Analytics } from "@vercel/analytics/next";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Space | Personal Workspace of Yuno",
+  title: "Space | Personal Workspace of Hiro",
   description:
     "Discover the mysteries of space through immersive experiences, cutting-edge research, and breathtaking imagery.",
 };
