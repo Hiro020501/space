@@ -48,7 +48,7 @@ export function Footer() {
               <ul className="space-y-2">
                 <li>
                   <Link
-                    href="https://github.com/yuno0205"
+                    href="https://github.com/Hiro0205"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-muted-foreground hover:text-foreground transition-colors"
@@ -128,7 +128,7 @@ export function Footer() {
         <div>
           <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center">
             <p className="text-muted-foreground text-sm mb-4 md:mb-0">
-              © {new Date().getFullYear()} Yuno&#39;s Space. All rights reserved.
+              © {new Date().getFullYear()} Hiro&#39;s Space. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <Link
@@ -140,7 +140,7 @@ export function Footer() {
                 Linked
               </Link>
               <Link
-                href="https://github.com/yuno0205" // Replace # with your actual GitHub link
+                href="https://github.com/Hiro0205" // Replace # with your actual GitHub link
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
